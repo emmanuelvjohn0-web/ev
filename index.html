@@ -1,0 +1,67 @@
+<main>
+  <section class="welcome">
+    <div><p class="eyebrow">YOUR FINANCIAL OVERVIEW</p><h2>Know your money.<br><em>Grow your future.</em></h2></div>
+    <div class="date-pill" id="todayLabel"></div>
+  </section>
+
+  <section class="net-card">
+    <div class="net-head"><span>ESTIMATED NET WORTH</span><span class="live-dot">● LOCAL</span></div>
+    <div class="net-value" id="netWorth">0.00</div>
+    <div class="net-foot"><span>Assets minus liabilities</span><button class="text-btn" id="editNetBtn">Edit assets & debts ↗</button></div>
+  </section>
+
+  <section class="summary-grid">
+    <article class="metric"><div class="metric-icon income-icon">↗</div><span>Total income</span><strong id="incomeTotal">0.00</strong><small>Including gifts received</small></article>
+    <article class="metric"><div class="metric-icon expense-icon">↘</div><span>Total expenses</span><strong id="expenseTotal">0.00</strong><small>Including gifts given</small></article>
+    <article class="metric"><div class="metric-icon saving-icon">◇</div><span>Savings balance</span><strong id="savingsTotal">0.00</strong><small>Money set aside</small></article>
+    <article class="metric"><div class="metric-icon cash-icon">◉</div><span>Cash balance</span><strong id="cashTotal">0.00</strong><small>Estimated available cash</small></article>
+  </section>
+
+  <section class="section-block">
+    <div class="section-title"><div><p class="eyebrow">KEEP IT UPDATED</p><h3>Add a money record</h3></div><span class="section-mark">EV / 01</span></div>
+    <form id="entryForm" class="entry-card">
+      <label>Record type
+        <select id="entryType" required>
+          <option value="income">Income received</option>
+          <option value="expense">Expense paid</option>
+          <option value="saving">Add to savings</option>
+          <option value="saving_withdraw">Withdraw from savings</option>
+          <option value="gift_received">Gift given to me</option>
+          <option value="gift_given">Gift I gave</option>
+        </select>
+      </label>
+      <label>Amount <span class="muted">(your currency)</span>
+        <input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+      </label>
+      <label>Description
+        <input id="description" maxlength="80" placeholder="e.g. Salary, food, birthday gift" required>
+      </label>
+      <label>Date
+        <input id="entryDate" type="date" required>
+      </label>
+      <button class="primary-btn" type="submit">＋ Save money record</button>
+    </form>
+  </section>
+
+  <section class="gift-panel">
+    <div class="section-title"><div><p class="eyebrow">KINDNESS TRACKER</p><h3>Gifts & giving</h3></div><span class="gift-symbol">✧</span></div>
+    <div class="gift-grid">
+      <div><span>Gifts received</span><strong id="giftReceived">0.00</strong></div>
+      <div><span>Gifts given</span><strong id="giftGiven">0.00</strong></div>
+    </div>
+    <p class="gift-note">Every gift matters. Keep a record of what you receive and what you give.</p>
+  </section>
+
+  <section class="section-block">
+    <div class="section-title"><div><p class="eyebrow">YOUR MONEY JOURNAL</p><h3>Recent activity</h3></div><button class="text-btn" id="clearBtn">Clear all</button></div>
+    <div id="transactions" class="transaction-list"><div class="empty-state">No records yet. Add your first money record above.</div></div>
+  </section>
+
+  <section class="section-block settings-card">
+    <div class="section-title"><div><p class="eyebrow">STAY IN CONTROL</p><h3>App settings</h3></div><span class="section-mark">EV / 02</span></div>
+    <div class="setting-row"><div><strong>Notifications</strong><p>Allow EV to show reminders on this device.</p></div><button class="secondary-btn" id="permissionBtn">Enable</button></div>
+    <div class="setting-row"><div><strong>Currency label</strong><p>Choose the label shown beside your amounts.</p></div><input id="currency" class="currency-input" maxlength="8" value="USD" aria-label="Currency label"></div>
+    <p class="privacy-note">Your entries are saved on this device in this browser. They are not sent to a bank or financial institution.</p>
+  </section>
+</main>
+<footer><img src="icon-192.png" alt=""><span>EV MONEY</span><small>YOUR MONEY. YOUR RECORD. YOUR FUTURE.</small></footer>

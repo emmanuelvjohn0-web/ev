@@ -7,7 +7,7 @@ let state = {
   entries: [],
   otherAssets: 0,
   liabilities: 0,
-  currency: "USD"
+  currency: "SSP"
 };
 
 try {
@@ -17,6 +17,9 @@ try {
   };
 } catch (_) {}
 
+if (state.currency === "USD") {
+  state.currency = "SSP";
+}
 const today = new Date();
 
 $("todayLabel").textContent = today.toLocaleDateString(
@@ -25,7 +28,7 @@ $("todayLabel").textContent = today.toLocaleDateString(
 );
 
 $("entryDate").value = today.toISOString().slice(0, 10);
-$("currency").value = state.currency || "USD";
+$("currency").value = state.currency || "SSP";
 
 const money = n =>
   `${(state.currency || "USD").toUpperCase()} ${

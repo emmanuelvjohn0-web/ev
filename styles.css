@@ -596,3 +596,25 @@ dialog::backdrop {
     padding: 19px 16px;
   }
 }
+
+.delete-entry,
+.restore-entry,
+.permanent-delete {
+  border: 1px solid var(--line);
+  background: #ffffff0a;
+  padding: 7px 9px;
+  border-radius: 8px;
+  font-size: 10px;
+  cursor: pointer;
+  color: var(--gold2);
+}
+
+.permanent-delete {
+  color: var(--red);
+}
+
+.trash-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}

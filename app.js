@@ -94,6 +94,7 @@ function render() {
   if (!state.entries.length) {
     list.innerHTML =
       '<div class="empty-state">No records yet. Add your first money record above.</div>';
+    renderDeleted();
     return;
   }
 
@@ -149,12 +150,19 @@ function render() {
             </small>
           </div>
 
-          <div class="tx-amount ${cls}">
-            ${sign}${money(x.amount)}
-          </div>
-        </div>
+        <div class="tx-amount ${cls}">
+  ${sign}${money(x.amount)}
+</div>
+
+<button class="delete-entry" data-id="${x.id}">
+  Delete
+</button>
+
+</div>
       `;
-    }).join("");
+  }).join("");
+
+renderDeleted();
 }
 
 function escapeHtml(v) {

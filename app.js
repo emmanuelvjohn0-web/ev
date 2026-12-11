@@ -322,5 +322,89 @@ if (
 }
 
 // START APPLICATION
+function renderDeleted() {
+  const bin = $("deletedTransactions");
+
+  if (!state.deletedEntries.length) {
+    bin.innerHTML =
+      '<div class="empty-state">Your recycle bin is empty.</div>';
+    return;
+  }
+
+  bin.innerHTML = state.deletedEntries.map(x => `
+    <div class="transaction">
+      <div class="tx-main">
+        <strong>${escapeHtml(x.description)}</strong>
+        <small>Deleted record · ${x.date}</small>
+      </div>
+      <div class="trash-actions">
+        <button class="restore-entry"
+          data-id="${x.id}">Restore</button>
+        <button class="permanent-delete"
+          data-id="${x.id}">Delete forever</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+$("transactions").addEventListener("click", e => {
+  const btn = e.target.closest(".delete-entry");
+  if (!btn) return;
+
+  const index = state.entries.findIndex(
+    x => x.id === Number(btn.dataset.id)
+  );
+
+  if (index < 0) return;
+
+  state.deletedEntries.push(
+    state.entries.splice(index, 1)[0]
+  );
+
+  save();
+});
+
+$("deletedTransactions").addEventListener("click", e => {
+  const restore = e.target.closest(".restore-entry");
+  const remove = e.target.closest(".permanent-delete");
+
+  if (restore) {
+    const index = state.deletedEntries.findIndex(
+      x => x.id === Number(restore.dataset.id)
+    );
+
+    if (index < 0) return;
+
+    state.entries.push(
+      state.deletedEntries.splice(index, 1)[0]
+    );
+
+    save();
+  }
+
+  if (remove) {
+    if (!confirm("Permanently delete this record?")) return;
+
+    state.deletedEntries = state.deletedEntries.filter(
+      x => x.id !== Number(remove.dataset.id)
+    );
+
+    save();
+  }
+});
+
+function moveAllToTrash() {
+  if (!state.entries.length) return;
+
+  if (!confirm("Move all active records to the Recycle Bin?")) {
+    return;
+  }
+
+  state.deletedEntries.push(...state.entries);
+  state.entries = [];
+
+  save();
+}
+
 render();
     

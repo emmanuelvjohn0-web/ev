@@ -5,6 +5,7 @@ const STORE = "evMoney.v1";
 
 let state = {
   entries: [],
+  deletedEntries: [],
   otherAssets: 0,
   liabilities: 0,
   currency: "SSP"
@@ -16,6 +17,9 @@ try {
     ...JSON.parse(localStorage.getItem(STORE) || "{}")
   };
 } catch (_) {}
+if (!Array.isArray(state.deletedEntries)) {
+  state.deletedEntries = [];
+}
 
 if (state.currency === "USD") {
   state.currency = "SSP";

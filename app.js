@@ -400,16 +400,11 @@ state.deletedEntries = state.deletedEntries.filter(
   }
 });
 
-function moveAllToTrash() {
-  if (!state.entries.length) return;
-
-  if (!confirm("Move all active records to the Recycle Bin?")) {
-    return;
-  }
-
+function moveAllToTrash(){
+  if(!state.entries.length) return;
+  if(!confirm("Move ALL records to trash?")) return;
   state.deletedEntries.push(...state.entries);
   state.entries = [];
-
   save();
 }
 

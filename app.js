@@ -360,8 +360,8 @@ $("transactions").addEventListener("click", e => {
   if (!btn) return;
 
   const index = state.entries.findIndex(
-    x => x.id === Number(btn.dataset.id)
-  );
+  x => String(x.id) === String(btn.dataset.id)
+);
 
   if (index < 0) return;
 
@@ -377,9 +377,9 @@ $("deletedTransactions").addEventListener("click", e => {
   const remove = e.target.closest(".permanent-delete");
 
   if (restore) {
-    const index = state.deletedEntries.findIndex(
-      x => x.id === Number(restore.dataset.id)
-    );
+   const index = state.deletedEntries.findIndex(
+  x => String(x.id) === String(restore.dataset.id)
+); 
 
     if (index < 0) return;
 
@@ -392,10 +392,9 @@ $("deletedTransactions").addEventListener("click", e => {
 
   if (remove) {
     if (!confirm("Permanently delete this record?")) return;
-
-    state.deletedEntries = state.deletedEntries.filter(
-      x => x.id !== Number(remove.dataset.id)
-    );
+state.deletedEntries = state.deletedEntries.filter(
+  x => String(x.id) !== String(remove.dataset.id)
+);
 
     save();
   }

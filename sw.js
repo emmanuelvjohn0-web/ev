@@ -1,5 +1,5 @@
 
-const CACHE = "ev-money-v8";
+const CACHE = "ev-money-v9";
 
 const FILES = [
   "./",
